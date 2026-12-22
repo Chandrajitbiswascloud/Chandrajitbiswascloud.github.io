@@ -35,10 +35,11 @@ export interface ProjectEntry {
   number: string;
   title: string;
   subtitle: string;
-  repoUrl: string;
-  repoLabel: string;
-  profileUrl: string;
-  profileLabel: string;
+  repoUrl?: string;
+  repoLabel?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  statusLabel?: string;
   techStack: string[];
   highlights: string[];
 }
@@ -190,66 +191,71 @@ export const PROJECTS_DATA: ProjectEntry[] = [
     subtitle: 'AI Research & Startup Market Intelligence Pipeline',
     repoUrl: 'https://github.com/Chandrajitbiswascloud/Frontier-atlas-',
     repoLabel: 'View Repository',
-    profileUrl: 'https://github.com/Chandrajitbiswascloud',
-    profileLabel: 'GitHub Profile',
-    techStack: ['Python', 'Gemini / Groq / DeepSeek APIs', 'Web Scraping', 'CSV Pipelines'],
+    techStack: ['Python', 'Gemini / Groq / DeepSeek APIs', 'httpx', 'Pydantic', 'Playwright'],
     highlights: [
-      'Scraped 1,250+ ArXiv papers, 1,100+ YC startups, and 1,150+ Hugging Face models.',
-      'Built a multi-tier LLM fallback pipeline to structure raw web data into CSV reports.',
+      'Asynchronous ingestion pipeline acquiring AI/ML ArXiv papers, startups, news signals, and job postings.',
+      '3-tier LLM fallback chain (Gemini Flash -> Groq Llama -> DeepSeek) with Pydantic validation and rapidfuzz entity resolution.',
     ],
   },
   {
     number: '02',
-    title: 'Sentinel AI',
-    subtitle: 'Real-Time Phishing & Crypto Threat Detector',
-    repoUrl: 'https://github.com/Chandrajitbiswascloud?tab=repositories&q=Sentinel',
-    repoLabel: 'Search Repository',
-    profileUrl: 'https://github.com/Chandrajitbiswascloud',
-    profileLabel: 'GitHub Profile',
-    techStack: ['Python', 'Flask', 'JavaScript', 'Chrome Extension', 'Gemini API'],
+    title: 'Toughshield.Ai',
+    subtitle: 'Autonomous Browser Security & Anti-Phishing Agent',
+    repoUrl: 'https://github.com/Chandrajitbiswascloud/Toughsheild.Ai',
+    repoLabel: 'View Repository',
+    techStack: ['Python', 'Flask', 'Scikit-Learn', 'NLP', 'JavaScript', 'Chrome Extension (MV3)'],
     highlights: [
-      'Chrome extension + Flask backend detecting phishing links, scams, and malicious crypto transactions.',
-      'Optimized live URL scan latency; submitted to Google Solution Challenge 2026.',
+      'Autonomous browser security agent detecting phishing websites, scam messages, and crypto wallet credential traps in real time.',
+      'Combines a Random Forest phishing classifier (96.7% accuracy), NLP scam detector, and Manifest V3 extension alerts.',
     ],
   },
   {
     number: '03',
-    title: 'Life Court',
-    subtitle: 'AI Interactive Courtroom Simulator',
-    repoUrl: 'https://github.com/Chandrajitbiswascloud?tab=repositories&q=Life',
-    repoLabel: 'Search Repository',
-    profileUrl: 'https://github.com/Chandrajitbiswascloud',
-    profileLabel: 'GitHub Profile',
-    techStack: ['React', 'Vite', 'Tailwind CSS', 'Claude API'],
+    title: 'RelayMem',
+    subtitle: 'Shared Project Memory for Coding Agents',
+    repoUrl: 'https://github.com/Chandrajitbiswascloud/relaymem',
+    repoLabel: 'View Repository',
+    liveUrl: 'https://relaymem.vercel.app',
+    liveLabel: 'Live Demo',
+    techStack: ['Node.js', 'MCP (JSON-RPC)', 'JavaScript', 'SHA-256 Auth', 'GitHub Actions'],
     highlights: [
-      'Hackathon web app with AI judge personas (Shakespeare, Mogambo, Indian Mom, Astrologer, Amitabh Bachchan).',
-      'Built responsive React + Tailwind UI powered by structured Claude API prompting.',
+      'Zero-dependency shared memory layer for Claude Code, Cursor, Codex, and OpenCode with secret redaction and human review gating.',
+      'Measured benchmark: 8 steps -> 3 steps (63% fewer), 0.63s -> 0.17s, and 57% fewer tokens while skipping dead ends.',
     ],
   },
   {
     number: '04',
-    title: 'TRACETRU',
-    subtitle: 'Food Safety & Supply-Chain Traceability',
-    repoUrl: 'https://github.com/Chandrajitbiswascloud?tab=repositories',
-    repoLabel: 'View Repositories',
-    profileUrl: 'https://github.com/Chandrajitbiswascloud',
-    profileLabel: 'GitHub Profile',
-    techStack: ['Blockchain Ledgers', 'AI Anomaly Detection', 'QR Verification', 'SaaS'],
+    title: 'Fasal Doctor AI',
+    subtitle: 'Bengali-First AI Plant Clinic & Agronomy Companion',
+    repoUrl: 'https://github.com/Chandrajitbiswascloud/Fasal-Doctor-Ai',
+    repoLabel: 'View Repository',
+    techStack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Gemini Vision API', 'PWA'],
     highlights: [
-      'Food & dairy traceability prototype combining blockchain ledgers, AI anomaly detection, and FSSAI QR verification.',
+      'Helps farmers diagnose crop leaf photos, ask Krishi Sathi follow-ups, check weather spray advisories, and view APMC mandi prices.',
+      'Multilingual UI (Bengali, Hindi, English) with Supabase Auth/RLS, offline fallback, and source-grounded guidance.',
     ],
   },
   {
     number: '05',
-    title: 'CommutePulse AI & Weather App',
-    subtitle: 'Urban Transit & Indian Cities Weather Analytics',
-    repoUrl: 'https://github.com/Chandrajitbiswascloud?tab=repositories',
-    repoLabel: 'View Repositories',
-    profileUrl: 'https://github.com/Chandrajitbiswascloud',
-    profileLabel: 'GitHub Profile',
-    techStack: ['Python', 'Streamlit', 'Pandas', 'Chart.js'],
+    title: 'AeroSense AI',
+    subtitle: 'Indian Cities Air-Quality & Weather Forecasting Dashboard',
+    repoUrl: 'https://github.com/Chandrajitbiswascloud/AeroSense-AI',
+    repoLabel: 'View Repository',
+    techStack: ['Python', 'Streamlit', 'XGBoost', 'Scikit-Learn', 'Open-Meteo API'],
     highlights: [
-      'Animated Streamlit dashboards and Chart.js visualizations modeling Howrah & major Indian cities weather + transit data.',
+      'Interactive Streamlit dashboard with live 72-hour air-quality and weather feeds for Kolkata and 33 other Indian cities.',
+      'Trains chronological regression models (Persistence, Linear, Random Forest, XGBoost) for 24-hour PM2.5 forecasting and CPCB insights.',
+    ],
+  },
+  {
+    number: '06',
+    title: 'TRACETRU',
+    subtitle: 'Food Safety & Supply-Chain Traceability',
+    statusLabel: 'Private · In Development',
+    techStack: ['Blockchain Ledgers', 'AI Anomaly Detection', 'QR Verification', 'SaaS'],
+    highlights: [
+      'Food & dairy traceability prototype combining blockchain ledgers, AI anomaly detection, and FSSAI QR verification.',
+      'Non-public project currently under active development — a venture I am deeply passionate about and keeping private until launch.',
     ],
   },
 ];

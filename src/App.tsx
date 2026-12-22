@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Mail, MapPin, Phone, Send, X } from 'lucide-react';
+import { ArrowUpRight, Check, Lock, Mail, MapPin, Phone, Send, X } from 'lucide-react';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -262,19 +262,31 @@ export function App() {
               </ul>
 
               <div className="flex flex-wrap gap-3">
-                <LiveProjectButton
-                  href={selectedProject.repoUrl}
-                  label={selectedProject.repoLabel}
-                />
-                <a
-                  href={selectedProject.profileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D7E2EA]/60 text-white font-semibold uppercase tracking-widest px-6 py-3 text-xs sm:text-sm hover:bg-[#D7E2EA]/15 transition-colors"
-                >
-                  <span>{selectedProject.profileLabel}</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
+                {selectedProject.repoUrl && (
+                  <LiveProjectButton
+                    href={selectedProject.repoUrl}
+                    label={selectedProject.repoLabel ?? 'View Repository'}
+                  />
+                )}
+                {selectedProject.liveUrl && (
+                  <a
+                    href={selectedProject.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D7E2EA]/60 text-white font-semibold uppercase tracking-widest px-6 py-3 text-xs sm:text-sm hover:bg-[#D7E2EA]/15 transition-colors"
+                  >
+                    <span>{selectedProject.liveLabel ?? 'Live Demo'}</span>
+                    <ArrowUpRight className="w-4 h-4" />
+                  </a>
+                )}
+                {!selectedProject.repoUrl &&
+                  !selectedProject.liveUrl &&
+                  selectedProject.statusLabel && (
+                    <span className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D7E2EA]/40 bg-[#D7E2EA]/10 text-[#D7E2EA] font-semibold uppercase tracking-widest px-6 py-3 text-xs sm:text-sm">
+                      <Lock className="w-4 h-4 shrink-0" />
+                      <span>{selectedProject.statusLabel}</span>
+                    </span>
+                  )}
               </div>
             </motion.div>
           </motion.div>

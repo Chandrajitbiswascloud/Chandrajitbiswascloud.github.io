@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
-import { ArrowUpRight, Eye } from 'lucide-react';
+import { ArrowUpRight, Eye, Lock } from 'lucide-react';
 import { PROJECTS_DATA, type ProjectEntry } from '../data/portfolioData';
 import { FadeIn } from './FadeIn';
 import { LiveProjectButton } from './LiveProjectButton';
@@ -35,7 +35,7 @@ const StickyProjectCard: React.FC<StickyProjectCardProps> = ({
           }}
           className="relative w-full rounded-[32px] sm:rounded-[44px] border-2 border-[#D7E2EA]/80 bg-[#111315] p-6 sm:p-8 md:p-10 shadow-2xl"
         >
-          {/* Top Row: Number, Title, Subtitle, Direct GitHub Repo & Profile Links */}
+          {/* Top Row: Number, Title, Subtitle, Direct Project & Repo Links */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5 sm:mb-6">
             <div className="flex items-start sm:items-center gap-4 sm:gap-6">
               <span
@@ -59,16 +59,29 @@ const StickyProjectCard: React.FC<StickyProjectCardProps> = ({
             </div>
 
             <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-              <LiveProjectButton href={project.repoUrl} label={project.repoLabel} />
-              <a
-                href={project.profileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D7E2EA]/60 text-white font-semibold uppercase tracking-widest px-5 py-2.5 sm:py-3 text-xs hover:bg-[#D7E2EA]/15 transition-colors duration-200"
-              >
-                <span>{project.profileLabel}</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </a>
+              {project.repoUrl && (
+                <LiveProjectButton
+                  href={project.repoUrl}
+                  label={project.repoLabel ?? 'View Repository'}
+                />
+              )}
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#D7E2EA]/60 text-white font-semibold uppercase tracking-widest px-5 py-2.5 sm:py-3 text-xs hover:bg-[#D7E2EA]/15 transition-colors duration-200"
+                >
+                  <span>{project.liveLabel ?? 'Live Demo'}</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              )}
+              {!project.repoUrl && !project.liveUrl && project.statusLabel && (
+                <span className="inline-flex items-center justify-center gap-2 rounded-full border border-[#D7E2EA]/40 bg-[#D7E2EA]/10 text-[#D7E2EA] font-semibold uppercase tracking-widest px-5 py-2.5 sm:py-3 text-xs">
+                  <Lock className="w-3.5 h-3.5 shrink-0" />
+                  <span>{project.statusLabel}</span>
+                </span>
+              )}
               <button
                 type="button"
                 aria-label={`View ${project.title} details`}

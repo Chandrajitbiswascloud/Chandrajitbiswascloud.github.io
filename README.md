@@ -21,6 +21,18 @@
 
 ---
 
+## Build & Deploy Flow
+
+```mermaid
+flowchart LR
+  DATA["src/data/portfolioData.ts"] --> COMP["React Components (src/components/)"]
+  COMP --> BUILD["Vite Build (npm run build -> dist/)"]
+  BUILD --> GHA[".github/workflows/deploy.yml"]
+  GHA --> PAGES["GitHub Pages"]
+```
+
+---
+
 ## Tech Stack
 
 - **Framework:** React 18, TypeScript
